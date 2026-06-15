@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram šabloni — Nikolina Roglić</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #F7F0E8;
+      padding: 3rem 2rem;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #3D405B;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #9B9BB4;
+      font-size: 0.9rem;
+      margin-bottom: 3rem;
+    }
+
+    .grid {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .post-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .post-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #9B9BB4;
+    }
+
+    .insta-frame {
+      width: 380px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(61,64,91,0.12);
+      overflow: hidden;
+    }
+
+    .insta-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .insta-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E07A5F, #81B29A);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      font-weight: 900;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .insta-name {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #3D405B;
+    }
+
+    .insta-dots {
+      margin-left: auto;
+      font-size: 1rem;
+      color: #aaa;
+      letter-spacing: 0.05em;
+    }
+
+    .post {
+      width: 380px;
+      height: 380px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .insta-footer {
+      padding: 0.65rem 1rem 0.85rem;
+    }
+
+    .insta-icons {
+      display: flex;
+      gap: 0.85rem;
+      margin-bottom: 0.45rem;
+      align-items: center;
+    }
+
+    .insta-icons svg {
+      width: 19px;
+      height: 19px;
+      color: #3D405B;
+    }
+
+    .insta-icons .save { margin-left: auto; }
+
+    .insta-likes {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #3D405B;
+      margin-bottom: 0.18rem;
+    }
+
+    .insta-caption {
+      font-size: 0.7rem;
+      color: #777;
+    }
+
+    .insta-caption strong { color: #3D405B; }
+
+    /* ============================================
+       ŠABLON A — Edukativni (terracotta + blob)
+       ============================================ */
+    .post-a {
+      background: #FEFAF5;
+    }
+
+    .blob-a1 {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      background: #E07A5F;
+      border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
+      top: -60px;
+      left: -60px;
+      opacity: 0.15;
+    }
+
+    .blob-a2 {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: #81B29A;
+      border-radius: 38% 62% 54% 46% / 44% 60% 40% 56%;
+      bottom: -40px;
+      right: -40px;
+      opacity: 0.18;
+    }
+
+    .post-a .content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      gap: 0;
+    }
+
+    .pill {
+      background: #E07A5F;
+      color: white;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 1.1rem;
+    }
+
+    .post-a .word-ru {
+      font-family: 'Caveat', cursive;
+      font-size: 3.4rem;
+      font-weight: 700;
+      color: #3D405B;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .squiggle {
+      width: 60px;
+      height: 8px;
+      margin: 0 auto 0.7rem;
+    }
+
+    .post-a .word-sr {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #81B29A;
+      margin-bottom: 1.4rem;
+    }
+
+    .dots-row {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #E07A5F;
+      opacity: 0.4;
+    }
+
+    .dot.active { opacity: 1; }
+
+    .post-a .handle-a {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.2rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: rgba(61,64,91,0.35);
+    }
+
+    /* ============================================
+       ŠABLON B — Foto + organski okvir
+       ============================================ */
+    .post-b {
+      background: #3D405B;
+    }
+
+    .post-b img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-b .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(61,64,91,0.92) 0%,
+        rgba(61,64,91,0.5) 45%,
+        transparent 75%
+      );
+    }
+
+    .post-b .top-pill {
+      position: absolute;
+      top: 1.1rem;
+      left: 1.1rem;
+      background: #E07A5F;
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.8rem;
+      border-radius: 50px;
+    }
+
+    .post-b .bottom-text {
+      position: absolute;
+      bottom: 1.4rem;
+      left: 1.4rem;
+      right: 1.4rem;
+    }
+
+    .post-b .bottom-text .title-b {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #FEFAF5;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+
+    .post-b .bottom-text .handle-b {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: rgba(254,250,245,0.5);
+    }
+
+    .post-b .green-blob {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 120px;
+      height: 120px;
+      background: #81B29A;
+      border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+      opacity: 0.25;
+    }
+
+    /* ============================================
+       ŠABLON C — Pitanje (sage + blob)
+       ============================================ */
+    .post-c {
+      background: #81B29A;
+    }
+
+    .blob-c1 {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: #FEFAF5;
+      border-radius: 55% 45% 38% 62% / 48% 52% 48% 52%;
+      top: -50px;
+      right: -50px;
+      opacity: 0.18;
+    }
+
+    .blob-c2 {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: #E07A5F;
+      border-radius: 45% 55% 62% 38% / 52% 48% 52% 48%;
+      bottom: -30px;
+      left: -30px;
+      opacity: 0.2;
+    }
+
+    .post-c .content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .post-c .question-box {
+      background: rgba(254,250,245,0.92);
+      border-radius: 24px;
+      padding: 1.4rem 1.6rem;
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .post-c .q-label {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E07A5F;
+      margin-bottom: 0.5rem;
+    }
+
+    .post-c .q-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #3D405B;
+      line-height: 1.4;
+    }
+
+    .post-c .answer-pill {
+      background: #E07A5F;
+      color: white;
+      font-family: 'Caveat', cursive;
+      font-size: 1.8rem;
+      font-weight: 700;
+      padding: 0.4rem 1.6rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+
+    .post-c .handle-c {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: rgba(254,250,245,0.65);
+    }
+
+    /* ============================================
+       BRAND PALETA
+       ============================================ */
+    .brand-section {
+      max-width: 900px;
+      margin: 3rem auto 0;
+      background: white;
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 6px 30px rgba(61,64,91,0.08);
+    }
+
+    .brand-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #9B9BB4;
+      margin-bottom: 1.4rem;
+    }
+
+    .palette {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.6rem;
+    }
+
+    .swatch {
+      text-align: center;
+    }
+
+    .swatch-color {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      margin-bottom: 0.5rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .swatch-hex {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #3D405B;
+    }
+
+    .swatch-name {
+      font-size: 0.62rem;
+      color: #9B9BB4;
+    }
+
+    .font-info {
+      padding-top: 1.2rem;
+      border-top: 1px solid #f0f0f0;
+      font-size: 0.82rem;
+      color: #9B9BB4;
+      line-height: 1.8;
+    }
+
+    .font-info strong { color: #3D405B; }
+  </style>
+</head>
+<body>
+
+  <h1>Instagram šabloni — Nikolina Roglić</h1>
+  <p class="subtitle">Ilustrativni / Organski stil · Uzor za Canvu</p>
+
+  <div class="grid">
+
+    <!-- ŠABLON A -->
+    <div class="post-wrapper">
+      <span class="post-label">Šablon A — Reč dana</span>
+      <div class="insta-frame">
+        <div class="insta-header">
+          <div class="insta-avatar">NR</div>
+          <div class="insta-name">nikolina.serbskiy</div>
+          <div class="insta-dots">···</div>
+        </div>
+        <div class="post post-a">
+          <div class="blob-a1"></div>
+          <div class="blob-a2"></div>
+          <div class="content">
+            <div class="pill">Реч дана · Reč dana</div>
+            <div class="word-ru">Привет!</div>
+            <svg class="squiggle" viewBox="0 0 60 8" fill="none">
+              <path d="M2 4 Q10 1 18 4 Q26 7 34 4 Q42 1 50 4 Q56 6 58 4" stroke="#E07A5F" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div class="word-sr">= Zdravo / Ćao 👋</div>
+            <div class="dots-row">
+              <div class="dot active"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+          </div>
+          <div class="handle-a">@nikolina.serbskiy</div>
+        </div>
+        <div class="insta-footer">
+          <div class="insta-icons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="insta-likes">312 sviđanja</div>
+          <div class="insta-caption"><strong>nikolina.serbskiy</strong> Znaš li kako se ovo kaže? 🇷🇺✨</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ŠABLON B -->
+    <div class="post-wrapper">
+      <span class="post-label">Šablon B — Foto post</span>
+      <div class="insta-frame">
+        <div class="insta-header">
+          <div class="insta-avatar">NR</div>
+          <div class="insta-name">nikolina.serbskiy</div>
+          <div class="insta-dots">···</div>
+        </div>
+        <div class="post post-b">
+          <img src="ninaslika.JPG" alt="Nikolina"
+            onerror="this.style.background='linear-gradient(160deg,#81B29A,#3D405B)';this.removeAttribute('src');" />
+          <div class="green-blob"></div>
+          <div class="overlay"></div>
+          <div class="top-pill">O meni</div>
+          <div class="bottom-text">
+            <div class="title-b">Učenje ruskog<br/>= avantura! 🎒</div>
+            <div class="handle-b">@nikolina.serbskiy</div>
+          </div>
+        </div>
+        <div class="insta-footer">
+          <div class="insta-icons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="insta-likes">198 sviđanja</div>
+          <div class="insta-caption"><strong>nikolina.serbskiy</strong> Svaki čas je nova avantura 🌿</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ŠABLON C -->
+    <div class="post-wrapper">
+      <span class="post-label">Šablon C — Pitanje</span>
+      <div class="insta-frame">
+        <div class="insta-header">
+          <div class="insta-avatar">NR</div>
+          <div class="insta-name">nikolina.serbskiy</div>
+          <div class="insta-dots">···</div>
+        </div>
+        <div class="post post-c">
+          <div class="blob-c1"></div>
+          <div class="blob-c2"></div>
+          <div class="content">
+            <div class="question-box">
+              <div class="q-label">🤔 Znaš li?</div>
+              <div class="q-text">Kako se kaže<br/>"hvala" na ruskom?</div>
+            </div>
+            <div class="answer-pill">Спасибо!</div>
+            <div class="handle-c">@nikolina.serbskiy</div>
+          </div>
+        </div>
+        <div class="insta-footer">
+          <div class="insta-icons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <svg class="save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="insta-likes">427 sviđanja</div>
+          <div class="insta-caption"><strong>nikolina.serbskiy</strong> Odgovor u komentaru! 👇 Ko je znao?</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BRAND PALETA -->
+  <div class="brand-section">
+    <div class="brand-label">Tvoja nova paleta boja</div>
+    <div class="palette">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E07A5F;"></div>
+        <div class="swatch-hex">#E07A5F</div>
+        <div class="swatch-name">Terracotta</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#81B29A;"></div>
+        <div class="swatch-hex">#81B29A</div>
+        <div class="swatch-name">Sage zelena</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FEFAF5; border:1px solid #eee;"></div>
+        <div class="swatch-hex">#FEFAF5</div>
+        <div class="swatch-name">Krem bela</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F2CC8F;"></div>
+        <div class="swatch-hex">#F2CC8F</div>
+        <div class="swatch-name">Topli pesak</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#3D405B;"></div>
+        <div class="swatch-hex">#3D405B</div>
+        <div class="swatch-name">Tamno (tekst)</div>
+      </div>
+    </div>
+    <div class="font-info">
+      <strong>Naslovi:</strong> Caveat Bold — ručno pisani, topli, jedinstven · dostupan u Canvi<br/>
+      <strong>Tekst:</strong> Nunito ExtraBold / Regular — okrugao, čitljiv, moderan · dostupan u Canvi
+    </div>
+  </div>
+
+</body>
+</html>
